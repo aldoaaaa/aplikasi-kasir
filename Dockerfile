@@ -3,5 +3,6 @@ FROM dunglas/frankenphp:php8.4
 RUN install-php-extensions pdo_mysql
 
 COPY . /app/
+WORKDIR /app
 
-CMD ["frankenphp", "run", "--config", "/etc/caddy/Caddyfile"]
+CMD ["frankenphp", "php-server", "--root", "/app", "--listen", ":8080"]
